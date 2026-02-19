@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerCompass AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .output {
+            margin-top: 15px;
+            background: #eef2ff;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>CareerCompass AI</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="skills" placeholder="Your Skills (comma separated)"></textarea>
+    <input type="text" id="goal" placeholder="Your Career Goal">
+
+    <button onclick="generatePlan()">Generate Career Plan</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+function generatePlan() {
+    let name = document.getElementById("name").value;
+    let skills = document.getElementById("skills").value;
+    let goal = document.getElementById("goal").value;
+
+    let missingSkill = "";
+
+    if (goal.toLowerCase().includes("developer")) {
+        missingSkill = "Data Structures, System Design";
+    } else if (goal.toLowerCase().includes("data")) {
+        missingSkill = "Machine Learning, SQL";
+    } else {
+        missingSkill = "Communication, Problem Solving";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <strong>Hello ${name} 👋</strong><br><br>
+        🎯 Goal: ${goal}<br><br>
+        🔎 Skill Gap: ${missingSkill}<br><br>
+        📈 3-Step Roadmap:
+        <ul>
+            <li>Improve core skills</li>
+            <li>Build 2 real-world projects</li>
+            <li>Prepare for interviews</li>
+        </ul>
+        💡 Sample Interview Question:
+        <br>Explain one project you worked on and your role in it.
+    `;
+}
+</script>
+
+</body>
+</html>
